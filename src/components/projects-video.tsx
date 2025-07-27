@@ -1,25 +1,48 @@
 "use client";
 
 import { Play } from "lucide-react";
-import { useState } from "react";
-import { motion } from "motion/react";
+import { useState, useRef } from "react";
+import { motion, useScroll } from "motion/react";
 
 export function ProjectsVideo() {
   const [isClicked, setIsClicked] = useState(false);
+  const videoRef = useRef<HTMLDivElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: videoRef,
+    offset: ["center start", "center start"],
+  });
+
+  // Reset when scrolled past the trigger point
+  scrollYProgress.on("change", (latest) => {
+    if (isClicked && latest > 0) {
+      setIsClicked(false);
+    }
+  });
+
   return (
     <motion.div
-      className={`z-50 w-full max-w-xl mx-auto aspect-[1.7777] bg-neutral-500 rounded-xl transition-transform duration-300 ease-out cursor-pointer overflow-hidden`}
+      ref={videoRef}
+      className={`z-40 w-full max-w-xl mx-auto aspect-[1.8] bg-neutral-500 rounded-xl transition-transform duration-300 ease-out cursor-pointer overflow-hidden`}
       initial={{ scale: 1, position: "relative" }}
       animate={{
         scale: isClicked ? 1.5 : 1,
-        position: "relative",
       }}
       whileHover={{ scale: isClicked ? 1.5 : 0.98 }}
       transition={{
         duration: 0.3,
         ease: "easeOut",
       }}
-      onClick={() => setIsClicked(!isClicked)}
+      onClick={() => {
+        setIsClicked(!isClicked);
+        if (!isClicked && videoRef.current) {
+          // Scroll to center the video in the viewport
+          videoRef.current.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+          });
+        }
+      }}
     >
       <div className="absolute inset-0 flex items-center justify-center">
         <div
@@ -36,7 +59,7 @@ export function ProjectsVideo() {
         loop
         muted
         playsInline
-        // src="/projects.mp4"
+        src="/portfolio-projects.mp4"
       />
     </motion.div>
   );

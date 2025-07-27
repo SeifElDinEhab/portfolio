@@ -22,7 +22,7 @@ export function Tooltip({ children }: { children: React.ReactNode }) {
       filter: "blur(0px)",
       transition: {
         duration: 0.3,
-        ease: [0.6, 0.6, 0, 1],
+        // ease: [0.6, 0.6, 0, 1],
       },
     },
     exit: {
@@ -32,7 +32,7 @@ export function Tooltip({ children }: { children: React.ReactNode }) {
       y: 6,
       transition: {
         duration: 0.25,
-        ease: [0.6, 0.6, 0, 1],
+        // ease: [0.6, 0.6, 0, 1],
       },
     },
   };
@@ -66,10 +66,10 @@ export function Tooltip({ children }: { children: React.ReactNode }) {
             <motion.div
               key="tooltip"
               className="flex items-center bg-neutral-700 text-white text-[10px] px-2 py-0.5 rounded-md"
+              variants={tooltipVariants}
               initial="hidden"
               animate="visible"
               exit="exit"
-              variants={tooltipVariants}
               style={{
                 boxShadow: "0 4px 12px rgba(0, 0, 0, 0.15)",
               }}

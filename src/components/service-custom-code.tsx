@@ -4,19 +4,42 @@ import type React from "react";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
+import { Loader } from "lucide-react";
 
-// Simple confetti effect component with Framer Motion
-function Confetti({ active }: { active: boolean }) {
-  if (!active) return null;
+function Confetti() {
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
-    <div className="absolute inset-0 pointer-events-none z-50">
-      <DotLottieReact
-        src="confetti.lottie"
-        autoplay
-        loop={false}
-        className="w-full h-full"
-      />
+    <div className="absolute inset-0 grid pointer-events-none z-50">
+      <AnimatePresence mode="wait">
+        {loading ? (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8, y: 24 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.8, y: 24 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            className="[grid-area:1/1/2/2] flex items-center justify-center"
+          >
+            <Loader
+              size={16}
+              className="text-neutral-600 animate-[spin_1.5s_linear_infinite]"
+            />
+          </motion.div>
+        ) : (
+          <DotLottieReact
+            src="confetti.lottie"
+            autoplay
+            loop={false}
+            className="[grid-area:1/1/2/2]"
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -205,7 +228,7 @@ export function CustomCodeService() {
           For web apps and interactive sites
         </p>
       </div>
-      <Confetti active={isCompleted} />
+      {isCompleted && <Confetti />}
     </li>
   );
 }

@@ -10,14 +10,14 @@ export const Footer: React.FC = () => {
         <Link
           href="https://x.com/seifdesigns"
           target="_blank"
-          className="flex items-center gap-1 p-2 hover:text-neutral-600 transition-colors duration-200"
+          className="flex items-center gap-1 p-2 hover:text-neutral-600 transition-all duration-200 hover:scale-95 ease-out"
         >
           <FaXTwitter size={16} />
         </Link>
         <Link
           href="https://github.com/seifeldinehab"
           target="_blank"
-          className="flex items-center gap-1 p-2 hover:text-neutral-600 transition-colors duration-200"
+          className="flex items-center gap-1 p-2 hover:text-neutral-600 transition-all duration-200 hover:scale-95 ease-out"
         >
           <FaGithub size={16} />
         </Link>
