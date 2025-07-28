@@ -1,6 +1,6 @@
 "use client";
 
-import { Play } from "lucide-react";
+import { FaPlay } from "react-icons/fa";
 import { useState, useRef } from "react";
 import { motion, useScroll } from "motion/react";
 
@@ -50,7 +50,7 @@ export function ProjectsVideo() {
             isClicked ? "opacity-0 scale-0" : "opacity-100 scale-100"
           }`}
         >
-          <Play stroke="#ffffff" fill="#ffffff" size={16} />
+          <FaPlay stroke="#ffffff" fill="#ffffff" size={16} />
         </div>
       </div>
       <video

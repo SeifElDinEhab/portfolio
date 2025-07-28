@@ -1,5 +1,5 @@
 import { Hero } from "@/components/hero";
-import { Projects } from "@/components/projects";
+// import { Projects } from "@/components/projects";
 import { ServicesSection } from "@/components/services";
 import { CTA } from "@/components/cta";
 import { Footer } from "@/components/footer";

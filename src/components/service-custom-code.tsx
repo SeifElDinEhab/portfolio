@@ -4,7 +4,7 @@ import type React from "react";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
-import { Loader } from "lucide-react";
+import { FiLoader } from "react-icons/fi";
 
 function Confetti() {
   const [loading, setLoading] = useState(true);
@@ -26,7 +26,7 @@ function Confetti() {
             transition={{ duration: 0.3, ease: "easeOut" }}
             className="[grid-area:1/1/2/2] flex items-center justify-center"
           >
-            <Loader
+            <FiLoader
               size={16}
               className="text-neutral-600 animate-[spin_1.5s_linear_infinite]"
             />

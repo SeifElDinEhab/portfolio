@@ -2,9 +2,13 @@
 import type React from "react";
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Copy, CopyCheck } from "lucide-react";
+import { LuCopy, LuCopyCheck } from "react-icons/lu";
 
-export function Tooltip({ children }: { children: React.ReactNode }) {
+export function CopyTooltip({ children }: { children: React.ReactNode }) {
+  const copyEmail = async () => {
+    await navigator.clipboard.writeText("hi@seifelzeiny.com");
+  };
+
   const [isHovered, setIsHovered] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
 
@@ -39,6 +43,7 @@ export function Tooltip({ children }: { children: React.ReactNode }) {
 
   const handleClick = () => {
     if (!isCopied) {
+      copyEmail();
       setIsCopied(true);
       setTimeout(() => {
         setIsCopied(false);
@@ -75,13 +80,13 @@ export function Tooltip({ children }: { children: React.ReactNode }) {
               }}
             >
               <div className="grid">
-                <CopyCheck
+                <LuCopyCheck
                   size={10}
                   className={`transition-all duration-500 [grid-area:1/1/2/2] ${
                     isCopied ? "scale-100 opacity-100" : "scale-0 opacity-0"
                   }`}
                 />
-                <Copy
+                <LuCopy
                   size={10}
                   className={`transition-all duration-500 [grid-area:1/1/2/2] ${
                     isCopied ? "scale-0 opacity-0" : "scale-100 opacity-100"

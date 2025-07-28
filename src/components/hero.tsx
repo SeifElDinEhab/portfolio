@@ -1,19 +1,13 @@
 "use client";
 
-import { Tooltip } from "./tooltip";
+import { CopyTooltip } from "./copy-tooltip";
 import { IoIosArrowRoundForward } from "react-icons/io";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "motion/react";
 import { FaTelegramPlane } from "react-icons/fa";
 import { availabilityDate, role } from "@/data/info";
 
 export function Hero() {
-  const copyEmail = async (e: React.MouseEvent) => {
-    e.preventDefault();
-    await navigator.clipboard.writeText("hi@seifelzeiny.com");
-  };
-
   const fadeInUpVariants = {
     hidden: {
       opacity: 0,
@@ -97,11 +91,11 @@ export function Hero() {
             <span className="text-neutral-400 flex items-center">
               Or <IoIosArrowRoundForward size={18} />
             </span>
-            <Tooltip>
-              <button className="py-1" onClick={copyEmail}>
+            <CopyTooltip>
+              <button className="py-1">
                 <span className="text-neutral-700">hi@seifelzeiny.com</span>
               </button>
-            </Tooltip>
+            </CopyTooltip>
           </div>
         </div>
       </div>
