@@ -5,7 +5,7 @@ import { FaXTwitter, FaGithub } from "react-icons/fa6";
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="relative pb-36 pt-16 text-center w-full text-neutral-500 overflow-hidden">
+    <footer className="relative pb-36 pt-8 text-center w-full text-neutral-500 overflow-hidden">
       <div className="flex gap-1 items-center justify-center text-sm">
         <Link
           href="https://x.com/seifdesigns"

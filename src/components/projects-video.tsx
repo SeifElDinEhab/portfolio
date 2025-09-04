@@ -23,7 +23,7 @@ export function ProjectsVideo() {
   return (
     <motion.div
       ref={videoRef}
-      className={`z-40 w-full max-w-xl mx-auto aspect-[1.8] bg-neutral-500 rounded-xl transition-transform duration-300 ease-out cursor-pointer overflow-hidden`}
+      className="hidden lg:block z-40 w-full aspect-[1.8] max-w-xl mx-auto bg-neutral-500 rounded-xl transition-transform duration-300 ease-out cursor-pointer overflow-hidden"
       initial={{ scale: 1, position: "relative" }}
       animate={{
         scale: isClicked ? 1.5 : 1,

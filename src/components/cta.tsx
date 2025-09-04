@@ -8,8 +8,8 @@ import { availabilityDate } from "@/data/info";
 
 export function CTA() {
   return (
-    <div className="w-full max-w-4xl mx-auto py-16 flex flex-col items-center gap-6">
-      <p className="flex items-center gap-2 px-3 py-1 bg-emerald-50 border border-emerald-100 rounded-full text-neutral-500 text-xs">
+    <div className="w-full max-w-4xl mx-auto py-12 flex flex-col items-center gap-6">
+      <p className="flex items-center gap-2 px-3 py-1 bg-emerald-50/50 border border-emerald-100 rounded-full text-neutral-500 text-xs">
         <span className="relative flex size-2">
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-200 opacity-75"></span>
           <span className="relative inline-flex size-2 rounded-full bg-emerald-200"></span>
@@ -20,7 +20,7 @@ export function CTA() {
         Your designs deserve to feel as good as they look
       </h2>
 
-      <div className="w-full mt-4 md:mt-0 text-neutral-500 text-sm font-medium">
+      <div className="w-full flex flex-col items-center mt-4 md:mt-0 text-neutral-500 text-sm font-medium">
         <div className="flex items-center gap-2">
           {/* Telegram */}
           <Link

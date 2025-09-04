@@ -118,9 +118,9 @@ export function CustomCodeService() {
   }, [isClicked, isFocused]);
 
   return (
-    <li className="relative col-span-1 row-span-1 flex flex-col bg-neutral-100 rounded-2xl overflow-hidden group">
+    <li className="relative col-span-1 row-span-1 aspect-1 flex flex-col bg-neutral-100 rounded-2xl overflow-hidden group">
       <div className="relative flex-1 service-mask">
-        <motion.div className="absolute top-7 left-7 w-full bg-white service-shadow rounded-lg p-4 pr-0 pb-16 font-mono text-[0.675rem] group-hover:translate-y-0 translate-y-3 transition-transform duration-[400ms] ease-in-out">
+        <motion.div className="absolute top-4 left-4 sm:top-7 sm:left-7 w-full h-full bg-white service-shadow rounded-lg p-4 pr-0 font-mono text-[0.675rem] md:group-hover:translate-y-0 md:translate-y-3 transition-transform duration-[400ms] ease-in-out">
           <div className="flex items-center mb-1">
             <div className="flex gap-1">
               <div className="size-1 bg-red-400 rounded-full"></div>

@@ -25,11 +25,11 @@ export function Hero() {
   };
 
   return (
-    <div className="relative max-w-xl mx-auto pt-16 py-8">
-      <div className="flex items-center justify-between mb-8">
+    <div className="relative max-w-xl mx-auto pt-12 md:pt-16 pb-6 md:pb-8">
+      <div className="flex items-end justify-between mb-6">
         <div className="flex gap-2">
           {/* Logo */}
-          <div className="size-12 pt-0.5 bg-neutral-200 rounded-lg nice-shadow relative overflow-hidden">
+          <div className="size-10 md:size-12 pt-0.5 bg-neutral-200 rounded-lg nice-shadow relative overflow-hidden">
             <Image
               src="/me.png"
               alt="Seif Elzeiny Avatar"
@@ -38,23 +38,23 @@ export function Hero() {
               className="object-cover rounded-lg"
               priority
             />
-            <div className="size-12 bg-neutral-500"></div>
+            <div className="size-10 md:size-12 bg-neutral-500" />
           </div>
           <div className="font-medium text-neutral-500 flex flex-col justify-end">
             {/* Name and Title */}
-            <p className="text-sm">Seif El-Zeiny</p>
+            <p className="text-xs md:text-sm">Seif El-Zeiny</p>
             <p className="text-xs">{role}</p>
           </div>
         </div>
         <div className="text-neutral-500 font-medium flex flex-col justify-end">
           {/* Status and Date */}
-          <p className="text-sm">Available for bookings</p>
+          <p className="text-xs md:text-sm">Accepting Projects</p>
           <p className="flex items-center gap-0.5 text-xs">
             <Image
               src="/calender.png"
               alt="Calendar Icon"
-              width={18}
-              height={18}
+              width={16}
+              height={16}
               className="object-cover rounded-lg"
               priority
             />
@@ -63,7 +63,7 @@ export function Hero() {
         </div>
       </div>
       {/* Heading */}
-      <h1 className="font-medium text-2xl text-neutral-500 mb-4">
+      <h1 className="font-medium text-lg md:text-2xl leading-tight text-neutral-500 mb-4">
         Hey there, I’m Seif - a
         <span className="text-neutral-700 lowercase"> {role} </span> that
         partners with <span className="text-neutral-700"> founders </span> to
@@ -73,7 +73,7 @@ export function Hero() {
       </h1>
 
       {/* Contact */}
-      <div className="w-full mt-4 md:mt-0 text-neutral-500 text-sm font-medium">
+      <div className="w-full text-neutral-500 text-xs md:text-sm font-medium">
         <div className="flex items-center gap-2">
           {/* Telegram */}
           <Link

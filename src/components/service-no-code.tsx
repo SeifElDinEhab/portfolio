@@ -16,10 +16,8 @@ export function NoCodeService() {
       id: "header",
       component: (
         <div className="flex justify-between items-center p-4">
-          <div className="h-1 w-6 bg-neutral-200 rounded-sm"></div>
-          <div className="flex gap-1 items-center">
-            <div className="h-2 w-6 bg-violet-200 rounded-full"></div>
-          </div>
+          <div className="h-1 w-6 bg-neutral-200 rounded-sm" />
+          <div className="h-2 w-6 bg-violet-200 rounded-full" />
         </div>
       ),
     },
@@ -27,9 +25,9 @@ export function NoCodeService() {
       id: "hero",
       component: (
         <div className="flex flex-col items-center gap-1 py-2">
-          <div className="w-12 h-2 bg-neutral-200 rounded-full mb-1"></div>
-          <div className="w-24 h-1 bg-neutral-200 rounded-full"></div>
-          <div className="w-16 h-1 bg-neutral-200 rounded-full"></div>
+          <div className="w-12 h-2 bg-neutral-200 rounded-full mb-1" />
+          <div className="w-24 h-1 bg-neutral-200 rounded-full" />
+          <div className="w-16 h-1 bg-neutral-200 rounded-full" />
         </div>
       ),
     },
@@ -37,16 +35,16 @@ export function NoCodeService() {
       id: "visual",
       component: (
         <div className="flex justify-center items-center py-2">
-          <div className="bg-neutral-200 rounded w-32 h-16"></div>
+          <div className="bg-neutral-200 rounded w-32 h-16" />
         </div>
       ),
     },
   ]);
 
   return (
-    <li className="relative col-span-1 row-span-1 flex flex-col bg-neutral-100 rounded-2xl group">
+    <li className="relative col-span-1 row-span-1 aspect-[1.6] min-[540px]:aspect-1 flex flex-col bg-neutral-100 rounded-2xl group">
       <div className="relative flex-1 service-mask">
-        <div className="absolute top-7 left-7 right-7 bg-white service-shadow rounded-lg h-full group-hover:translate-y-0 translate-y-3 transition-transform duration-[400ms] ease-in-out">
+        <div className="absolute top-7 left-7 right-7 bg-white service-shadow rounded-lg h-full md:group-hover:translate-y-0 md:translate-y-3 transition-transform duration-[400ms] ease-in-out">
           <Reorder.Group
             as="div"
             axis="y"
