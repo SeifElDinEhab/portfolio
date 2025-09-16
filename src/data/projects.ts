@@ -22,6 +22,6 @@ export const projects = [
   {
     title: "Phonely",
     videoSrc: "/projects/phonely.mp4",
-    url: "https://phonely.ai",
+    url: "https://phonely.ai/comparison",
   },
 ];
