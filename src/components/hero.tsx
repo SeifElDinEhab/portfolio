@@ -8,21 +8,21 @@ import { FaTelegramPlane } from "react-icons/fa";
 import { availabilityDate, role } from "@/data/info";
 
 export function Hero() {
-  const fadeInUpVariants = {
-    hidden: {
-      opacity: 0,
-      y: 20,
-    },
-    visible: (custom: number) => ({
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.2,
-        delay: custom * 0.2 + 0.2,
-        ease: [0.215, 0.61, 0.355, 1.0],
-      },
-    }),
-  };
+  // const fadeInUpVariants = {
+  //   hidden: {
+  //     opacity: 0,
+  //     y: 20,
+  //   },
+  //   visible: (custom: number) => ({
+  //     opacity: 1,
+  //     y: 0,
+  //     transition: {
+  //       duration: 0.2,
+  //       delay: custom * 0.2 + 0.2,
+  //       ease: [0.215, 0.61, 0.355, 1.0],
+  //     },
+  //   }),
+  // };
 
   return (
     <div className="relative max-w-xl mx-auto pt-12 md:pt-16 pb-6 md:pb-8">

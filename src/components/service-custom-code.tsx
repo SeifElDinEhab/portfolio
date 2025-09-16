@@ -133,18 +133,23 @@ export function CustomCodeService() {
             <div>
               <span className="text-blue-600">import</span> Website{" "}
               <span className="text-blue-600">from</span>{" "}
-              <span className="text-green-600">"@engineers/seif"</span>
+              <span className="text-green-600">
+                &quot;@engineers/seif&quot;
+              </span>
               <span className="text-neutral-500">;</span>
             </div>
             <div>
               {/* 🚀 Let's launch your new site! */}
               <span className="text-blue-600">const</span> yourSite ={" "}
               <span className="text-blue-600">new</span> Website(&#123; owner:{" "}
-              <span className="text-green-600">"You"</span>, poweredBy:{" "}
-              <span className="text-green-600">"Seif"</span>, features: [
-              <span className="text-green-600">"Fast"</span>,{" "}
-              <span className="text-green-600">"Beautiful"</span>,{" "}
-              <span className="text-green-600">"Converts"</span>] &#125;)
+              <span className="text-green-600">&quot;You&quot;</span>,
+              poweredBy:{" "}
+              <span className="text-green-600">&quot;Seif&quot;</span>,
+              features: [
+              <span className="text-green-600">&quot;Fast&quot;</span>,{" "}
+              <span className="text-green-600">&quot;Beautiful&quot;</span>,{" "}
+              <span className="text-green-600">&quot;Converts&quot;</span>]
+              &#125;)
               <span className="text-neutral-500">;</span>
             </div>
             <div>
