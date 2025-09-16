@@ -1,11 +1,11 @@
 "use client";
 
 import { FaPlay } from "react-icons/fa";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, useScroll } from "motion/react";
 
 export function ProjectsVideo() {
-  const [isClicked, setIsClicked] = useState(false);
+  const [isLarge, setIsLarge] = useState(false);
   const videoRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -15,10 +15,29 @@ export function ProjectsVideo() {
 
   // Reset when scrolled past the trigger point
   scrollYProgress.on("change", (latest) => {
-    if (isClicked && latest > 0) {
-      setIsClicked(false);
+    if (isLarge && latest > 0) {
+      setIsLarge(false);
     }
   });
+
+  // Listen for clicks outside the video when enlarged
+  useEffect(() => {
+    if (!isLarge) return;
+
+    function handleClick(event: MouseEvent) {
+      if (
+        videoRef.current &&
+        !videoRef.current.contains(event.target as Node)
+      ) {
+        setIsLarge(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClick);
+    return () => {
+      document.removeEventListener("mousedown", handleClick);
+    };
+  }, [isLarge]);
 
   return (
     <motion.div
@@ -26,16 +45,16 @@ export function ProjectsVideo() {
       className="hidden lg:block z-40 w-full aspect-[1.8] max-w-xl mx-auto bg-neutral-500 rounded-xl transition-transform duration-300 ease-out cursor-pointer overflow-hidden"
       initial={{ scale: 1, position: "relative" }}
       animate={{
-        scale: isClicked ? 1.5 : 1,
+        scale: isLarge ? 1.5 : 1,
       }}
-      whileHover={{ scale: isClicked ? 1.5 : 0.98 }}
+      whileHover={{ scale: isLarge ? 1.5 : 0.98 }}
       transition={{
         duration: 0.3,
         ease: "easeOut",
       }}
       onClick={() => {
-        setIsClicked(!isClicked);
-        if (!isClicked && videoRef.current) {
+        setIsLarge(!isLarge);
+        if (!isLarge && videoRef.current) {
           // Scroll to center the video in the viewport
           videoRef.current.scrollIntoView({
             behavior: "smooth",
@@ -44,10 +63,14 @@ export function ProjectsVideo() {
         }
       }}
     >
-      <div className="absolute inset-0 flex items-center justify-center">
+      <div
+        className={`absolute inset-0 flex items-center justify-center ${
+          isLarge ? "" : "bg-black/20"
+        } transition-colors duration-300 ease-out pointer-events-none`}
+      >
         <div
           className={`p-3 bg-neutral-700/10 backdrop-blur-lg rounded-full transition-all ${
-            isClicked ? "opacity-0 scale-0" : "opacity-100 scale-100"
+            isLarge ? "opacity-0 scale-0" : "opacity-100 scale-100"
           }`}
         >
           <FaPlay stroke="#ffffff" fill="#ffffff" size={16} />

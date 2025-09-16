@@ -73,7 +73,7 @@ export function Hero() {
       </h1>
 
       {/* Contact */}
-      <div className="w-full text-neutral-500 text-xs md:text-sm font-medium">
+      <div className="w-full text-neutral-500 text-sm font-medium">
         <div className="flex items-center gap-2">
           {/* Telegram */}
           <Link

@@ -70,7 +70,7 @@ export function CopyTooltip({ children }: { children: React.ReactNode }) {
           {isHovered && (
             <motion.div
               key="tooltip"
-              className="flex items-center bg-neutral-700 text-white text-[10px] px-2 py-0.5 rounded-md"
+              className="flex items-center bg-neutral-500 text-white text-[10px] px-3 py-0.5 rounded-full"
               variants={tooltipVariants}
               initial="hidden"
               animate="visible"

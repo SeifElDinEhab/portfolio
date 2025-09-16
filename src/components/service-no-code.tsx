@@ -16,18 +16,18 @@ export function NoCodeService() {
       id: "header",
       component: (
         <div className="flex justify-between items-center p-4">
-          <div className="h-1 w-6 bg-neutral-200 rounded-sm" />
-          <div className="h-2 w-6 bg-violet-200 rounded-full" />
+          <div className="h-2 min-[540px]:h-1 w-[11%] bg-neutral-200 rounded-full" />
+          <div className="h-3 min-[540px]:h-2 w-[11%] bg-violet-200 rounded-full" />
         </div>
       ),
     },
     {
       id: "hero",
       component: (
-        <div className="flex flex-col items-center gap-1 py-2">
-          <div className="w-12 h-2 bg-neutral-200 rounded-full mb-1" />
-          <div className="w-24 h-1 bg-neutral-200 rounded-full" />
-          <div className="w-16 h-1 bg-neutral-200 rounded-full" />
+        <div className="flex flex-col items-center gap-2 min-[540px]:gap-1 py-2">
+          <div className="w-[22%] h-3 min-[540px]:h-2 bg-neutral-200 rounded-full mb-1" />
+          <div className="w-[44%] h-2 min-[540px]:h-1 bg-neutral-200 rounded-full" />
+          <div className="w-[28%] h-2 min-[540px]:h-1 bg-neutral-200 rounded-full" />
         </div>
       ),
     },
@@ -35,16 +35,16 @@ export function NoCodeService() {
       id: "visual",
       component: (
         <div className="flex justify-center items-center py-2">
-          <div className="bg-neutral-200 rounded w-32 h-16" />
+          <div className="bg-neutral-200 rounded w-[57%] h-20" />
         </div>
       ),
     },
   ]);
 
   return (
-    <li className="relative col-span-1 row-span-1 aspect-[1.6] min-[540px]:aspect-1 flex flex-col bg-neutral-100 rounded-2xl group">
-      <div className="relative flex-1 service-mask">
-        <div className="absolute top-7 left-7 right-7 bg-white service-shadow rounded-lg h-full md:group-hover:translate-y-0 md:translate-y-3 transition-transform duration-[400ms] ease-in-out">
+    <li className="relative col-span-1 row-span-1 flex flex-col bg-neutral-100 rounded-2xl group">
+      <div className="relative flex-1 service-mask p-7 pb-0">
+        <div className="bg-white service-shadow rounded-lg h-full md:group-hover:translate-y-0 md:translate-y-3 transition-transform duration-[400ms] ease-in-out">
           <Reorder.Group
             as="div"
             axis="y"
@@ -102,7 +102,7 @@ export function NoCodeService() {
           </Reorder.Group>
         </div>
       </div>
-      <div className="flex-none p-4">
+      <div className="flex-none p-4 select-none">
         <h3 className="font-medium">No-code</h3>
         <p className="text-neutral-500 leading-tight text-sm">
           For marketing landing pages

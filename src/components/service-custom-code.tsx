@@ -16,7 +16,7 @@ function Confetti() {
   }, []);
 
   return (
-    <div className="absolute inset-0 grid pointer-events-none z-50">
+    <div className="absolute inset-0 grid pointer-events-none">
       <AnimatePresence mode="wait">
         {loading ? (
           <motion.div
@@ -118,9 +118,9 @@ export function CustomCodeService() {
   }, [isClicked, isFocused]);
 
   return (
-    <li className="relative col-span-1 row-span-1 aspect-1 flex flex-col bg-neutral-100 rounded-2xl overflow-hidden group">
-      <div className="relative flex-1 service-mask">
-        <motion.div className="absolute top-4 left-4 sm:top-7 sm:left-7 w-full h-full bg-white service-shadow rounded-lg p-4 pr-0 font-mono text-[0.675rem] md:group-hover:translate-y-0 md:translate-y-3 transition-transform duration-[400ms] ease-in-out">
+    <li className="relative col-span-1 row-span-1 flex flex-col bg-neutral-100 rounded-2xl overflow-hidden group">
+      <div className="relative flex-1 service-mask pl-7 pt-7">
+        <motion.div className="h-full bg-white service-shadow rounded-lg p-4 pr-0 pb-16 font-mono text-[0.675rem] md:group-hover:translate-y-0 md:translate-y-3 transition-transform duration-[400ms] ease-in-out">
           <div className="flex items-center mb-1">
             <div className="flex gap-1">
               <div className="size-1 bg-red-400 rounded-full"></div>
@@ -144,7 +144,7 @@ export function CustomCodeService() {
               <span className="text-green-600">"Seif"</span>, features: [
               <span className="text-green-600">"Fast"</span>,{" "}
               <span className="text-green-600">"Beautiful"</span>,{" "}
-              <span className="text-green-600">"Interactive"</span>] &#125;)
+              <span className="text-green-600">"Converts"</span>] &#125;)
               <span className="text-neutral-500">;</span>
             </div>
             <div>

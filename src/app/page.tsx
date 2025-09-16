@@ -5,6 +5,7 @@ import { CTA } from "@/components/cta";
 import { Footer } from "@/components/footer";
 import { ProjectsVideo } from "@/components/projects-video";
 import { ProjectsVideoMobile } from "@/components/projects-video-mobile";
+import { Projects } from "@/components/projects";
 
 export default function Home() {
   return (
@@ -16,7 +17,7 @@ export default function Home() {
 
       <ProjectsVideo />
       <ProjectsVideoMobile />
-
+      <Projects />
       <ServicesSection />
 
       <CTA />

@@ -1,0 +1,24 @@
+import { Project } from "./project";
+import { projects as ProjectsInfo } from "@/data/projects";
+
+export function Projects() {
+  return (
+    <section className="pb-8 md:pb-12 pt-24 max-w-xl w-full mx-auto">
+      <div className="relative w-full">
+        <h2 className="text-xl md:text-2xl text-neutral-600 font-semibold mb-8 md:mb-12 pl-1">
+          Projects
+        </h2>
+        <ul className="w-full flex flex-col gap-12 md:gap-24">
+          {ProjectsInfo.map((project, index) => (
+            <Project
+              key={index}
+              title={project.title}
+              videoSrc={project.videoSrc}
+              url={project.url}
+            />
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
