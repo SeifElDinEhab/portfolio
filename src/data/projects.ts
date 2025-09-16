@@ -1,13 +1,13 @@
 export const projects = [
   {
-    title: "Figmaker",
-    videoSrc: "/projects/figmaker.mp4",
-    url: "https://figmaker.com",
-  },
-  {
     title: "Studioshot",
     videoSrc: "/projects/studioshot.mp4",
     url: "https://studioshot.ai",
+  },
+  {
+    title: "Figmaker",
+    videoSrc: "/projects/figmaker.mp4",
+    url: "https://figmaker.com",
   },
   {
     title: "Hire.inc",
