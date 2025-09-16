@@ -26,7 +26,7 @@ export const Footer: React.FC = () => {
         © {new Date().getFullYear()} Seif El-Zeiny. All rights reserved.
       </p>
       <Image
-        src="/footer-hill.png"
+        src="/footer-hill.webp"
         alt="Grassy hill"
         width={1536}
         height={1024}

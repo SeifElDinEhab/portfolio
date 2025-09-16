@@ -31,7 +31,7 @@ export function Hero() {
           {/* Logo */}
           <div className="size-10 md:size-12 pt-0.5 bg-neutral-200 rounded-lg nice-shadow relative overflow-hidden">
             <Image
-              src="/me.png"
+              src="/me.webp"
               alt="Seif Elzeiny Avatar"
               width={1024}
               height={1024}
@@ -51,7 +51,7 @@ export function Hero() {
           <p className="text-xs md:text-sm">Accepting Projects</p>
           <p className="flex items-center gap-0.5 text-xs">
             <Image
-              src="/calender.png"
+              src="/calender.webp"
               alt="Calendar Icon"
               width={16}
               height={16}
