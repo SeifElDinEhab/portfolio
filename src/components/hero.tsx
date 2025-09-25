@@ -77,6 +77,7 @@ export function Hero() {
         <div className="flex items-center gap-2">
           {/* Telegram */}
           <Link
+            id="contact-hero-telegram"
             className="w-fit flex gap-1 items-center py-2 px-4 bg-neutral-700 rounded-full hover:bg-neutral-700/95 hover:scale-[0.96] transition-all ease-out duration-200"
             href="https://t.me/seifelzeiny"
             target="_blank"
@@ -92,7 +93,7 @@ export function Hero() {
               Or <IoIosArrowRoundForward size={18} />
             </span>
             <CopyTooltip>
-              <button className="py-1">
+              <button id="contact-hero-email" className="py-1">
                 <span className="text-neutral-700">hi@seifelzeiny.com</span>
               </button>
             </CopyTooltip>
