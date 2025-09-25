@@ -1,5 +1,5 @@
 import { Inter, Geist } from "next/font/google";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -25,6 +25,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${geist.variable}`}>
       <body>{children}</body>
       <GoogleAnalytics gaId="G-R6L1BK2QTG" />
+      <GoogleTagManager gtmId="GTM-KFK94KGB" />
     </html>
   );
 }
