@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://seifelzeiny.com"),
   title: "Seif El-Zeiny | Front-end Developer",
   description:
     "Front-end developer that partners with founders to build high-impact websites.",

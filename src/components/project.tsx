@@ -2,46 +2,72 @@
 import Link from "next/link";
 import { motion, useInView } from "motion/react";
 import { IoIosArrowRoundForward } from "react-icons/io";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
-export function Project({
-  title,
-  videoSrc,
-  url,
-}: {
+interface ProjectProps {
   title: string;
   videoSrc: string;
+  imageSrc: string;
   url: string;
-}) {
+}
+
+export function Project({ title, videoSrc, imageSrc, url }: ProjectProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(containerRef, { amount: 0.5 });
+  const isInView = useInView(containerRef, { amount: 0.5, once: true });
+  const [videoLoaded, setVideoLoaded] = useState(false);
+  const [showVideo, setShowVideo] = useState(false);
 
+  // Load video when component comes into view
   useEffect(() => {
-    if (videoRef.current) {
+    if (isInView && !videoLoaded) {
+      setVideoLoaded(true);
+    }
+  }, [isInView, videoLoaded]);
+
+  // Handle video play/pause based on viewport visibility
+  useEffect(() => {
+    if (videoRef.current && showVideo) {
       if (isInView) {
         videoRef.current.play();
       } else {
         videoRef.current.pause();
       }
     }
-  }, [isInView]);
+  }, [isInView, showVideo]);
+
+  // Show video once it can play through
+  const handleCanPlayThrough = () => {
+    setShowVideo(true);
+  };
 
   return (
     <li className="w-full text-neutral-500">
       <motion.div
         ref={containerRef}
-        className="z-40 w-full aspect-[1.77] max-w-xl mx-auto rounded-xl overflow-hidden"
+        className="z-40 w-full aspect-[1.77] max-w-xl mx-auto rounded-xl overflow-hidden relative"
       >
-        <video
-          ref={videoRef}
-          className="w-full h-full object-cover"
-          autoPlay
-          loop
-          muted
-          playsInline
-          src={videoSrc}
+        {/* Thumbnail image - always visible initially */}
+        <img
+          src={imageSrc}
+          alt={title}
+          className={`w-full h-full object-cover absolute inset-0 transition-opacity delay-300 duration-150 ${
+            showVideo ? "opacity-0" : "opacity-100"
+          }`}
         />
+
+        {/* Video - loaded only when in view */}
+        {videoLoaded && (
+          <video
+            ref={videoRef}
+            className="w-full h-full object-cover absolute inset-0"
+            loop
+            muted
+            playsInline
+            src={videoSrc}
+            onCanPlayThrough={handleCanPlayThrough}
+          />
+        )}
       </motion.div>
       <div className="flex justify-between text-sm mt-2 pl-1">
         <h3 className="font-medium">{title}</h3>

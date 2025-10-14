@@ -4,7 +4,7 @@ import { FaPlay } from "react-icons/fa";
 import { useState, useRef, useEffect } from "react";
 import { motion, useScroll } from "motion/react";
 
-export function ProjectsVideo() {
+export function HeroVideo() {
   const [isLarge, setIsLarge] = useState(false);
   const videoRef = useRef<HTMLDivElement>(null);
 

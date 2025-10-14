@@ -111,7 +111,6 @@ export function CustomCodeService() {
   useEffect(() => {
     setTimeout(() => {
       if (isClicked && inputRef.current && isFocused) {
-        console.log("Focusing input");
         inputRef.current.focus();
       }
     }, 500);
