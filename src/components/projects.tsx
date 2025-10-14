@@ -1,6 +1,5 @@
 import { getProjects } from "@/data/contentful";
 import { Project } from "./project";
-// import { projects as ProjectsInfo } from "@/data/projects";
 
 export async function Projects() {
   const projectsData = await getProjects();
