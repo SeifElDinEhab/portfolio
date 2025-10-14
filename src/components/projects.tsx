@@ -11,18 +11,6 @@ export async function Projects() {
         <h2 className="text-xl md:text-2xl text-neutral-600 font-semibold mb-8 md:mb-12 pl-1">
           Projects
         </h2>
-        {/* Old projects from local data (kept for reference) */}
-        {/* <ul className="w-full flex flex-col gap-12 md:gap-24">
-          {ProjectsInfo.map((project, index) => (
-            <Project
-              key={`local-${index}`}
-              title={project.title}
-              videoSrc={project.videoSrc}
-              url={project.url}
-            />
-          ))}
-        </ul> */}
-        {/* New projects from Contentful */}
         <ul className="w-full flex flex-col gap-12 md:gap-24">
           {projectsData.map((project, index) => (
             <Project

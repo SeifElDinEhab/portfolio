@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useInView } from "motion/react";
 import { IoIosArrowRoundForward } from "react-icons/io";
 import { useEffect, useRef, useState } from "react";
@@ -14,7 +15,7 @@ interface ProjectProps {
 export function Project({ title, videoSrc, imageSrc, url }: ProjectProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(containerRef, { amount: 0.5, once: true });
+  const isInView = useInView(containerRef, { amount: 0.5 });
   const [videoLoaded, setVideoLoaded] = useState(false);
   const [showVideo, setShowVideo] = useState(false);
 
@@ -48,12 +49,16 @@ export function Project({ title, videoSrc, imageSrc, url }: ProjectProps) {
         className="z-40 w-full aspect-[1.77] max-w-xl mx-auto rounded-xl overflow-hidden relative"
       >
         {/* Thumbnail image - always visible initially */}
-        <img
+        <Image
           src={imageSrc}
           alt={title}
+          width={1920}
+          height={1080}
           className={`w-full h-full object-cover absolute inset-0 transition-opacity delay-300 duration-150 ${
             showVideo ? "opacity-0" : "opacity-100"
           }`}
+          priority={false}
+          quality={85}
         />
 
         {/* Video - loaded only when in view */}

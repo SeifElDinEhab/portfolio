@@ -25,8 +25,7 @@ export function CopyTooltip({ children }: { children: React.ReactNode }) {
       y: 0,
       filter: "blur(0px)",
       transition: {
-        duration: 0.3,
-        // ease: [0.6, 0.6, 0, 1],
+        duration: 0.25,
       },
     },
     exit: {
@@ -35,8 +34,7 @@ export function CopyTooltip({ children }: { children: React.ReactNode }) {
       filter: "blur(4px)",
       y: 6,
       transition: {
-        duration: 0.25,
-        // ease: [0.6, 0.6, 0, 1],
+        duration: 0.2,
       },
     },
   };
