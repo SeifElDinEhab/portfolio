@@ -55,7 +55,7 @@ export function Hero() {
               alt="Calendar Icon"
               width={48}
               height={48}
-              className="object-cover rounded-lg"
+              className="object-cover rounded-lg size-4"
               priority
             />
             {availabilityDate.month}, {availabilityDate.year}
