@@ -18,6 +18,7 @@ export async function Projects() {
               videoSrc={project.videoSrc}
               imageSrc={project.imageSrc}
               url={project.url || "#"}
+              index={index}
             />
           ))}
         </ul>

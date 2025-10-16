@@ -11,6 +11,7 @@ export const Footer: React.FC = () => {
           href="https://x.com/seifdesigns"
           target="_blank"
           className="flex items-center gap-1 p-2 hover:text-neutral-600 transition-all duration-200 hover:scale-95 ease-out"
+          aria-label="Visit my X (Twitter) profile"
         >
           <FaXTwitter size={16} />
         </Link>
@@ -18,6 +19,7 @@ export const Footer: React.FC = () => {
           href="https://github.com/seifeldinehab"
           target="_blank"
           className="flex items-center gap-1 p-2 hover:text-neutral-600 transition-all duration-200 hover:scale-95 ease-out"
+          aria-label="Visit my GitHub profile"
         >
           <FaGithub size={16} />
         </Link>

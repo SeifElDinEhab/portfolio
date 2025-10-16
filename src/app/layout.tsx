@@ -35,6 +35,36 @@ export const metadata: Metadata = {
   },
 };
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Seif El-Zeiny",
+  url: "https://seifelzeiny.com",
+  jobTitle: "Front-end Developer",
+  worksFor: {
+    "@type": "Organization",
+    name: "Freelance",
+  },
+  description:
+    "Front-end developer that partners with founders to build high-impact websites.",
+  knowsAbout: [
+    "Front-end Development",
+    "Web Development",
+    "Framer",
+    "CMS Integration",
+    "No-code Development",
+    "Custom Code Development",
+    "Code Overrides",
+    "Code Components",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "JavaScript",
+    "Tailwind CSS",
+  ],
+  sameAs: ["https://github.com/seifeldinehab", "https://x.com/seifdesigns"],
+};
+
 const inter = Inter({
   subsets: ["latin"],
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
@@ -56,7 +86,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${geist.variable}`}>
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+        {children}
+      </body>
       <GoogleAnalytics gaId="G-R6L1BK2QTG" />
       <GoogleTagManager gtmId="GTM-KFK94KGB" />
     </html>

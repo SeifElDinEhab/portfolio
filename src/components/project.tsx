@@ -10,9 +10,16 @@ interface ProjectProps {
   videoSrc: string;
   imageSrc: string;
   url: string;
+  index: number;
 }
 
-export function Project({ title, videoSrc, imageSrc, url }: ProjectProps) {
+export function Project({
+  title,
+  videoSrc,
+  imageSrc,
+  url,
+  index,
+}: ProjectProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { amount: 0.5 });
@@ -51,14 +58,14 @@ export function Project({ title, videoSrc, imageSrc, url }: ProjectProps) {
         {/* Thumbnail image - always visible initially */}
         <Image
           src={imageSrc}
-          alt={title}
+          alt={`${title} website preview`}
           width={1920}
           height={1080}
           className={`w-full h-full object-cover absolute inset-0 transition-opacity delay-300 duration-150 ${
             showVideo ? "opacity-0" : "opacity-100"
           }`}
-          priority={false}
-          quality={85}
+          priority={index === 0 ? true : false}
+          loading={index === 0 ? "eager" : "lazy"}
         />
 
         {/* Video - loaded only when in view */}
@@ -76,7 +83,12 @@ export function Project({ title, videoSrc, imageSrc, url }: ProjectProps) {
       </motion.div>
       <div className="flex justify-between text-sm mt-2 pl-1">
         <h3 className="font-medium">{title}</h3>
-        <Link href={url} className="text-xs underline flex items-center">
+        <Link
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-xs underline flex items-center"
+        >
           Visit Site
           <IoIosArrowRoundForward size={14} className="-rotate-45" />
         </Link>
