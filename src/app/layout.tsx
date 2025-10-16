@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     siteName: "Seif El-Zeiny",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Seif El-Zeiny Portfolio Preview",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Seif El-Zeiny | Front-end Developer",
     description: "Partnering with founders to build high-impact websites.",
-    images: ["/og-image.png"],
+    images: ["/og-image.jpg"],
   },
   icons: {
     icon: "/favicon.ico",

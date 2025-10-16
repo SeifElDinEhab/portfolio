@@ -33,8 +33,8 @@ export function Hero() {
             <Image
               src="/me.webp"
               alt="Seif Elzeiny Avatar"
-              width={1024}
-              height={1024}
+              width={144}
+              height={144}
               className="object-cover rounded-lg"
               priority
             />
@@ -53,8 +53,8 @@ export function Hero() {
             <Image
               src="/calender.webp"
               alt="Calendar Icon"
-              width={16}
-              height={16}
+              width={48}
+              height={48}
               className="object-cover rounded-lg"
               priority
             />
