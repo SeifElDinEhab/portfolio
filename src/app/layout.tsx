@@ -5,20 +5,20 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://seifelzeiny.com"),
-  title: "Seif El-Zeiny | Front-end Developer",
+  title: "Seif ElZeiny | Front-end Developer",
   description:
     "Front-end developer that partners with founders to build high-impact websites.",
   openGraph: {
-    title: "Seif El-Zeiny | Front-end Developer",
+    title: "Seif ElZeiny | Front-end Developer",
     description: "Partnering with founders to build high-impact websites.",
     url: "https://seifelzeiny.com",
-    siteName: "Seif El-Zeiny",
+    siteName: "Seif ElZeiny",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Seif El-Zeiny Portfolio Preview",
+        alt: "Seif ElZeiny Portfolio Preview",
       },
     ],
     locale: "en_US",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Seif El-Zeiny | Front-end Developer",
+    title: "Seif ElZeiny | Front-end Developer",
     description: "Partnering with founders to build high-impact websites.",
     images: ["/og-image.jpg"],
   },
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Seif El-Zeiny",
+  name: "Seif ElZeiny",
   url: "https://seifelzeiny.com",
   jobTitle: "Front-end Developer",
   worksFor: {

@@ -42,7 +42,7 @@ export function Hero() {
           </div>
           <div className="font-medium text-neutral-500 flex flex-col justify-end">
             {/* Name and Title */}
-            <p className="text-xs md:text-sm">Seif El-Zeiny</p>
+            <p className="text-xs md:text-sm">Seif ElZeiny</p>
             <p className="text-xs">{role}</p>
           </div>
         </div>

@@ -25,7 +25,7 @@ export const Footer: React.FC = () => {
         </Link>
       </div>
       <p className="text-xs mt-4 text-neutral-400">
-        © {new Date().getFullYear()} Seif El-Zeiny. All rights reserved.
+        © {new Date().getFullYear()} Seif ElZeiny. All rights reserved.
       </p>
       <Image
         src="/footer-hill.webp"
