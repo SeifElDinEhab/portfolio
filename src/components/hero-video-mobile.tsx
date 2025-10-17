@@ -7,7 +7,7 @@ export function HeroVideoMobile() {
         loop
         muted
         playsInline
-        src="/portfolio-projects.mp4"
+        src="https://uojfzbkqh6umldym.public.blob.vercel-storage.com/hero-video.mp4"
       />
     </div>
   );

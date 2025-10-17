@@ -2,6 +2,7 @@ import { Inter, Geist } from "next/font/google";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import type { Metadata } from "next";
 import "./globals.css";
+import Script from "next/script";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://seifelzeiny.com"),
@@ -87,14 +88,15 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${geist.variable}`}>
       <body>
-        <script
+        <Script
+          id="structured-data"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         {children}
+        <GoogleAnalytics gaId="G-R6L1BK2QTG" />
+        <GoogleTagManager gtmId="GTM-KFK94KGB" />
       </body>
-      <GoogleAnalytics gaId="G-R6L1BK2QTG" />
-      <GoogleTagManager gtmId="GTM-KFK94KGB" />
     </html>
   );
 }

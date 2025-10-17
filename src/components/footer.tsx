@@ -34,6 +34,7 @@ export const Footer: React.FC = () => {
         height={1024}
         sizes="(max-width: 640px) 100vw, 576px"
         className="max-w-xl mx-auto mt-4 absolute -bottom-4 left-0 right-0 w-full h-auto pointer-events-none"
+        loading="lazy"
       />
     </footer>
   );
