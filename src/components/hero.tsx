@@ -6,27 +6,19 @@ import Link from "next/link";
 import Image from "next/image";
 import { FaTelegramPlane } from "react-icons/fa";
 import { availabilityDate, role } from "@/data/info";
+import { motion } from "motion/react";
+import { fadeInUpVariants } from "@/data/utils";
 
 export function Hero() {
-  // const fadeInUpVariants = {
-  //   hidden: {
-  //     opacity: 0,
-  //     y: 20,
-  //   },
-  //   visible: (custom: number) => ({
-  //     opacity: 1,
-  //     y: 0,
-  //     transition: {
-  //       duration: 0.2,
-  //       delay: custom * 0.2 + 0.2,
-  //       ease: [0.215, 0.61, 0.355, 1.0],
-  //     },
-  //   }),
-  // };
-
   return (
     <div className="relative max-w-xl mx-auto pt-12 md:pt-16 pb-6 md:pb-8">
-      <div className="flex items-end justify-between mb-6">
+      <motion.div
+        className="flex items-end justify-between mb-6"
+        initial="hidden"
+        animate="visible"
+        variants={fadeInUpVariants}
+        custom={0}
+      >
         <div className="flex gap-2">
           {/* Logo */}
           <div className="size-10 md:size-12 pt-0.5 bg-neutral-200 rounded-lg nice-shadow relative overflow-hidden">
@@ -48,7 +40,7 @@ export function Hero() {
         </div>
         <div className="text-neutral-500 font-medium flex flex-col justify-end">
           {/* Status and Date */}
-          <p className="text-xs md:text-sm">Accepting Projects</p>
+          {/* <p className="text-xs md:text-sm">Accepting Projects</p>
           <p className="flex items-center gap-0.5 text-xs">
             <Image
               src="/calender.webp"
@@ -59,21 +51,33 @@ export function Hero() {
               priority
             />
             {availabilityDate.month}, {availabilityDate.year}
-          </p>
+          </p> */}
         </div>
-      </div>
+      </motion.div>
       {/* Heading */}
-      <h1 className="font-medium text-lg md:text-2xl leading-tight text-neutral-500 mb-4">
+      <motion.h1
+        initial="hidden"
+        animate="visible"
+        variants={fadeInUpVariants}
+        custom={1}
+        className="font-medium text-lg md:text-2xl leading-tight text-neutral-500 mb-4"
+      >
         Hey there, I’m Seif - a
         <span className="text-neutral-700 lowercase"> {role} </span> that
         partners with <span className="text-neutral-700"> founders </span> to
         build high-impact
         <span className="text-neutral-700"> websites </span> and interactive
         <span className="text-neutral-700"> web applications</span>
-      </h1>
+      </motion.h1>
 
       {/* Contact */}
-      <div className="w-full text-neutral-500 text-sm font-medium">
+      <motion.div
+        initial="hidden"
+        animate="visible"
+        variants={fadeInUpVariants}
+        custom={2}
+        className="w-full text-neutral-500 text-sm font-medium"
+      >
         <div className="flex items-center gap-2">
           {/* Telegram */}
           <Link
@@ -99,7 +103,7 @@ export function Hero() {
             </CopyTooltip>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

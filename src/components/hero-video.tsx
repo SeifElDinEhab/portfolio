@@ -3,6 +3,7 @@
 import { FaPlay } from "react-icons/fa";
 import { useState, useRef, useEffect } from "react";
 import { motion, useScroll } from "motion/react";
+import { fadeInUpVariants } from "@/data/utils";
 
 export function HeroVideo() {
   const [isLarge, setIsLarge] = useState(false);
@@ -41,49 +42,57 @@ export function HeroVideo() {
 
   return (
     <motion.div
-      ref={videoRef}
-      className="hidden lg:block z-40 w-full aspect-[1.8] max-w-xl mx-auto bg-neutral-500 rounded-xl transition-transform duration-300 ease-out cursor-pointer overflow-hidden"
-      initial={{ scale: 1, position: "relative" }}
-      animate={{
-        scale: isLarge ? 1.5 : 1,
-      }}
-      whileHover={{ scale: isLarge ? 1.5 : 0.98 }}
-      transition={{
-        duration: 0.3,
-        ease: "easeOut",
-      }}
-      onClick={() => {
-        setIsLarge(!isLarge);
-        if (!isLarge && videoRef.current) {
-          // Scroll to center the video in the viewport
-          videoRef.current.scrollIntoView({
-            behavior: "smooth",
-            block: "center",
-          });
-        }
-      }}
+      className="w-full"
+      initial="hidden"
+      animate="visible"
+      variants={fadeInUpVariants}
+      custom={2}
     >
-      <div
-        className={`absolute inset-0 flex items-center justify-center ${
-          isLarge ? "" : "bg-black/20"
-        } transition-colors duration-300 ease-out pointer-events-none`}
+      <motion.div
+        ref={videoRef}
+        className="relative hidden lg:block z-40 w-full aspect-[1.8] max-w-xl mx-auto bg-neutral-500 rounded-xl cursor-pointer overflow-hidden"
+        initial={{ scale: 1 }}
+        animate={{
+          scale: isLarge ? 1.5 : 1,
+        }}
+        whileHover={{ scale: isLarge ? 1.5 : 0.98 }}
+        transition={{
+          duration: 0.3,
+          ease: "easeOut",
+        }}
+        onClick={() => {
+          setIsLarge((prevIsLarge) => !prevIsLarge);
+          if (!isLarge && videoRef.current) {
+            // Scroll to center the video in the viewport
+            videoRef.current.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+          }
+        }}
       >
         <div
-          className={`p-3 bg-neutral-700/10 backdrop-blur-lg rounded-full transition-all ${
-            isLarge ? "opacity-0 scale-0" : "opacity-100 scale-100"
-          }`}
+          className={`absolute inset-0 flex items-center justify-center ${
+            isLarge ? "" : "bg-black/20"
+          } transition-colors duration-300 ease-out pointer-events-none`}
         >
-          <FaPlay stroke="#ffffff" fill="#ffffff" size={16} />
+          <div
+            className={`p-3 bg-neutral-700/10 backdrop-blur-lg rounded-full transition-all ${
+              isLarge ? "opacity-0 scale-0" : "opacity-100 scale-100"
+            }`}
+          >
+            <FaPlay stroke="#ffffff" fill="#ffffff" size={16} />
+          </div>
         </div>
-      </div>
-      <video
-        className="w-full h-full object-cover"
-        autoPlay
-        loop
-        muted
-        playsInline
-        src="https://uojfzbkqh6umldym.public.blob.vercel-storage.com/hero-video.mp4"
-      />
+        <video
+          className="w-full h-full object-cover"
+          autoPlay
+          loop
+          muted
+          playsInline
+          src="https://uojfzbkqh6umldym.public.blob.vercel-storage.com/hero-video.mp4"
+        />
+      </motion.div>
     </motion.div>
   );
 }
