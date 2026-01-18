@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FaTelegramPlane } from "react-icons/fa";
 import { IoIosArrowRoundForward } from "react-icons/io";
 import { CopyTooltip } from "./copy-tooltip";
-import { availabilityDate } from "@/data/info";
+// import { availabilityDate } from "@/data/info";
 
 export function CTA() {
   return (

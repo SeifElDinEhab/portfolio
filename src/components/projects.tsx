@@ -1,7 +1,7 @@
 import { getProjects } from "@/data/contentful";
 import { Project } from "./project";
-import { motion } from "motion/react";
-import { fadeInUpVariants } from "@/data/utils";
+// import { motion } from "motion/react";
+// import { fadeInUpVariants } from "@/data/utils";
 
 export async function Projects() {
   const projectsData = await getProjects();

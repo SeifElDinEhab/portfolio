@@ -5,7 +5,7 @@ import { IoIosArrowRoundForward } from "react-icons/io";
 import Link from "next/link";
 import Image from "next/image";
 import { FaTelegramPlane } from "react-icons/fa";
-import { availabilityDate, role } from "@/data/info";
+import { role } from "@/data/info";
 import { motion } from "motion/react";
 import { fadeInUpVariants } from "@/data/utils";
 
