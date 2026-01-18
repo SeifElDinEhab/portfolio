@@ -1,7 +1,7 @@
 import { Inter, Geist } from "next/font/google";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import type { Metadata } from "next";
-// @ts-ignore: Allow side-effect CSS import without type declarations
+// @ts-expect-error: Allow side-effect CSS import without type declarations
 import "./globals.css";
 import Script from "next/script";
 
