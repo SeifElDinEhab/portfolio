@@ -1,6 +1,7 @@
 import { Inter, Geist } from "next/font/google";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import type { Metadata } from "next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import Script from "next/script";
 
@@ -96,6 +97,7 @@ export default function RootLayout({
         {children}
         <GoogleAnalytics gaId="G-R6L1BK2QTG" />
         <GoogleTagManager gtmId="GTM-KFK94KGB" />
+        <SpeedInsights />
       </body>
     </html>
   );
