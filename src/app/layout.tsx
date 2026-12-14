@@ -1,4 +1,4 @@
-import { Inter, Geist } from "next/font/google";
+import { Geist } from "next/font/google";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import type { Metadata } from "next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -68,16 +68,9 @@ const structuredData = {
   sameAs: ["https://github.com/seifeldinehab", "https://x.com/seifdesigns"],
 };
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-  variable: "--font-inter",
-  fallback: ["sans-serif"],
-});
-
+// Geist is a variable font: one file covers every weight, so no weight list.
 const geist = Geist({
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
   variable: "--font-geist",
   fallback: ["sans-serif"],
 });
@@ -88,7 +81,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${geist.variable}`}>
+    <html lang="en" className={geist.variable}>
       <body>
         <Script
           id="structured-data"

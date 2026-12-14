@@ -13,7 +13,6 @@ export default {
         foreground: "var(--foreground)",
       },
       fontFamily: {
-        inter: ["var(--font-inter)"],
         geist: ["var(--font-geist)"],
       },
     },

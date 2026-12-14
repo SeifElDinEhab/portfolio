@@ -1,6 +1,6 @@
 export const role = "Front-end Developer";
 
 export const availabilityDate = {
-  month: "Oct",
-  year: 2025,
+  month: "Dec",
+  year: 2026,
 };

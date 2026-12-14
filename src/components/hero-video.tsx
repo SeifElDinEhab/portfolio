@@ -2,24 +2,41 @@
 
 import { FaPlay } from "react-icons/fa";
 import { useState, useRef, useEffect } from "react";
-import { motion, useScroll } from "motion/react";
+import {
+  motion,
+  useInView,
+  useMotionValueEvent,
+  useScroll,
+} from "motion/react";
 import { fadeInUpVariants } from "@/data/utils";
+import { useActiveProject } from "@/data/active-project";
 
 export function HeroVideo() {
   const [isLarge, setIsLarge] = useState(false);
   const videoRef = useRef<HTMLDivElement>(null);
+  const videoElementRef = useRef<HTMLVideoElement>(null);
+  const isInView = useInView(videoRef, { initial: true });
+  const projectIsOpen = useActiveProject() !== null;
 
   const { scrollYProgress } = useScroll({
     target: videoRef,
     offset: ["center start", "center start"],
   });
 
-  // Reset when scrolled past the trigger point
-  scrollYProgress.on("change", (latest) => {
+  // Reset when scrolled past the trigger point (unsubscribes on unmount)
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
     if (isLarge && latest > 0) {
       setIsLarge(false);
     }
   });
+
+  // Pause the video while it's off screen or a project is open
+  useEffect(() => {
+    const video = videoElementRef.current;
+    if (!video) return;
+    if (isInView && !projectIsOpen) video.play().catch(() => {});
+    else video.pause();
+  }, [isInView, projectIsOpen]);
 
   // Listen for clicks outside the video when enlarged
   useEffect(() => {
@@ -85,6 +102,7 @@ export function HeroVideo() {
           </div>
         </div>
         <video
+          ref={videoElementRef}
           className="w-full h-full object-cover"
           autoPlay
           loop

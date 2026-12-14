@@ -7,6 +7,13 @@
   --foreground: #404040;
 }
 
+/* Stops expanding/collapsing project cards from causing a horizontal scrollbar
+   while they animate past the page edges. */
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   color: var(--foreground);
   background: var(--background);

@@ -2,14 +2,19 @@
 import { motion } from "motion/react";
 import { fadeInUpVariants } from "@/data/utils";
 import { Project } from "./project";
+import type { ProjectData } from "@/data/contentful";
+import type { ProjectDetails } from "@/data/project-details";
 
 export function ProjectsClient({
   projectsData,
 }: {
-  projectsData: Awaited<
-    ReturnType<typeof import("@/data/contentful").getProjects>
-  >;
+  projectsData: (ProjectData & ProjectDetails)[];
 }) {
+  const orderedProjects = [...projectsData].sort(
+    (projectA, projectB) =>
+      Number(!!projectB.featured) - Number(!!projectA.featured),
+  );
+
   return (
     <motion.section
       className="pb-8 md:pb-12 pt-24 max-w-xl w-full mx-auto"
@@ -23,13 +28,16 @@ export function ProjectsClient({
           Projects
         </h2>
         <ul className="w-full flex flex-col gap-12 md:gap-24">
-          {projectsData.map((project, index) => (
+          {orderedProjects.map((project, index) => (
             <Project
               key={`contentful-${index}`}
               title={project.title}
+              isYcBacked={!!project.isYcBacked}
+              tagline={project.tagline}
+              description={project.description}
+              tools={project.tools}
               videoSrc={project.videoSrc}
               imageSrc={project.imageSrc}
-              url={project.url || "#"}
               index={index}
             />
           ))}

@@ -28,7 +28,7 @@ export function Hero() {
               width={144}
               height={144}
               className="object-cover rounded-lg"
-              priority
+              loading="eager"
             />
             <div className="size-10 md:size-12 bg-neutral-500" />
           </div>
