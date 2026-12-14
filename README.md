@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# seifelzeiny.com
 
-## Getting Started
+My portfolio site: a single page where each project is a short video that expands in place.
 
-First, run the development server:
+**Live:** [seifelzeiny.com](https://www.seifelzeiny.com)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+<!-- Add a short GIF of a project opening here, e.g. ![Opening a project](docs/demo.gif) -->
+
+## Stack
+
+- [Next.js](https://nextjs.org) (App Router), React, TypeScript
+- [Tailwind CSS](https://tailwindcss.com)
+- [Motion](https://motion.dev) for animations
+- Cloudflare R2 for video hosting, Vercel for the site
+- Vercel Analytics, Speed Insights and Google Tag Manager
+
+## How the projects work
+
+Each project shows a thumbnail. Clicking it scales the video up in place, scrolls the page so it's centred, and shows the description and tools underneath. Scrolling, pressing Escape or resizing the window shrinks it back.
+
+Details that keep it fast and smooth:
+
+- **Videos load on intent.** A project's `<video>` is only created once someone hovers over it (for 150 ms), taps it or focuses it with the keyboard. Nothing downloads on page load.
+- **One video plays at a time.** Closing a project pauses its video on the current frame, and reopening resumes from there.
+- **Blur after movement.** The backdrop blur fades in only after the scroll and scale animation have settled. Blurring a page that's still moving is expensive and made opening feel heavy.
+- **Layout measured once.** The expanded size is calculated so the video and its details fit the viewport, with the DOM reads batched to avoid repeated layout passes.
+- **Videos on R2.** Project videos were re-encoded (33 MB → 23 MB in total) and are served from a Cloudflare R2 bucket on a custom domain. Thumbnails are frame 0 of each video, so there's no visual jump when playback starts.
+
+## Project structure
+
+```
+src/
+├── app/            layout, page, global styles
+├── components/     hero, projects, services, footer, …
+└── data/
+    ├── projects.ts all project content, in display order
+    ├── media.ts    R2 media URLs
+    ├── tools.ts    tool badges
+    └── info.ts     role and availability date
+public/
+└── projects/       thumbnails (<slug>.webp)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Adding a project
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Add an entry to `src/data/projects.ts` with a new `slug`.
+2. Put the thumbnail at `public/projects/<slug>.webp` (frame 0 of the video, 1920×1080).
+3. Upload `<slug>.mp4` to the R2 bucket. If you replace a video, upload it under a new name so cached copies never serve the old one.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Running locally
 
-## Learn More
+```bash
+pnpm install
+pnpm dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Then open [http://localhost:3000](http://localhost:3000).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contact
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[hi@seifelzeiny.com](mailto:hi@seifelzeiny.com) · [LinkedIn](https://www.linkedin.com/in/seif-eldin/)
