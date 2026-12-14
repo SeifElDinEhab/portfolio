@@ -40,8 +40,9 @@ const transition = {
   duration: OPEN_DURATION_MS / 1000,
   ease: "easeOut",
 } as const;
-// If the browser has no `scrollend` event, assume smooth scroll is done by then.
-const SCROLL_SETTLE_FALLBACK_MS = 800;
+// The open scroll counts as finished once scrollY hasn't moved for this many
+// frames (~150ms), in case it stops short of its target.
+const SCROLL_STILL_FRAMES = 9;
 
 // Keys that scroll the page: treat them as "dismiss" while expanded.
 const SCROLL_KEYS = new Set([
@@ -173,6 +174,7 @@ export function Project({
   // Backdrop blur is added only after the open scroll/animation settles.
   const [blurReady, setBlurReady] = useState(false);
   const scrollPendingRef = useRef(false);
+  const targetYRef = useRef(0);
   const openedAtRef = useRef(0);
 
   const id = useId();
@@ -244,6 +246,7 @@ export function Project({
       Math.max(0, scrollY + rect.top + h / 2 - vh / 2),
       Math.max(0, maxScrollY),
     );
+    targetYRef.current = targetY;
     scrollPendingRef.current = Math.abs(targetY - scrollY) > 1;
     openedAtRef.current = performance.now();
     if (scrollPendingRef.current) {
@@ -267,30 +270,39 @@ export function Project({
 
   // Fade the blur in only once the page has stopped scrolling and the video
   // has finished growing: blurring a moving page is what made opening heavy.
+  // Settling is detected by watching scrollY each frame (works in every
+  // browser, unlike `scrollend`, which older Android browsers lack).
   useEffect(() => {
     if (!isOpen || blurReady) return;
 
+    let frame = 0;
     let settleTimer: ReturnType<typeof setTimeout> | undefined;
+    let lastY = window.scrollY;
+    let stillFrames = 0;
+
     const onSettled = () => {
-      window.removeEventListener("scrollend", onSettled);
-      clearTimeout(fallbackTimer);
       const elapsed = performance.now() - openedAtRef.current;
       settleTimer = setTimeout(
         () => setBlurReady(true),
         Math.max(0, OPEN_DURATION_MS - elapsed),
       );
     };
-    // Fallback for browsers without `scrollend`.
-    const fallbackTimer = setTimeout(onSettled, SCROLL_SETTLE_FALLBACK_MS);
+    const tick = () => {
+      const y = window.scrollY;
+      stillFrames = y === lastY ? stillFrames + 1 : 0;
+      lastY = y;
+      const reachedTarget = Math.abs(y - targetYRef.current) < 2;
+      // Stopped short of the target (e.g. the user grabbed the page)
+      const stalled = stillFrames >= SCROLL_STILL_FRAMES;
+      if (reachedTarget || stalled) onSettled();
+      else frame = requestAnimationFrame(tick);
+    };
 
-    if (scrollPendingRef.current) {
-      window.addEventListener("scrollend", onSettled);
-    } else {
-      onSettled();
-    }
+    if (scrollPendingRef.current) frame = requestAnimationFrame(tick);
+    else onSettled();
+
     return () => {
-      window.removeEventListener("scrollend", onSettled);
-      clearTimeout(fallbackTimer);
+      cancelAnimationFrame(frame);
       clearTimeout(settleTimer);
     };
   }, [isOpen, blurReady]);
@@ -382,7 +394,7 @@ export function Project({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0, transition: { duration: 0.15 } }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
               />
             )}
             {/* Tint layer: cheap, fades with the open/close animation */}
