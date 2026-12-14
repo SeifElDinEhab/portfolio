@@ -1,13 +1,25 @@
 "use client";
 import Image from "next/image";
 import { AnimatePresence, motion, useInView } from "motion/react";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { createPortal } from "react-dom";
 import type { ToolId } from "@/data/tools";
 import {
   getActiveProject,
   setActiveProject,
   useActiveProject,
 } from "@/data/active-project";
+import {
+  registerProjectVideo,
+  useIsCenteredProject,
+} from "@/data/centered-project";
 import { ToolBadge } from "./tool-badge";
 
 const ycLogoWidthPx = 81;
@@ -41,6 +53,16 @@ const SCROLL_KEYS = new Set([
   "End",
   " ",
 ]);
+
+// The backdrop is portalled to <body>, which only exists on the client.
+const subscribeNoop = () => () => {};
+function useIsClient() {
+  return useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
+}
 
 interface ExpandedLayout {
   scale: number;
@@ -156,6 +178,8 @@ export function Project({
   const id = useId();
   const activeProject = useActiveProject();
   const otherIsOpen = activeProject !== null && activeProject !== id;
+  const isCentered = useIsCenteredProject(id);
+  const isClient = useIsClient();
 
   const hasExtra = !!description || (tools?.length ?? 0) > 0;
 
@@ -279,38 +303,53 @@ export function Project({
     }
   }, [isInView, videoLoaded, otherIsOpen]);
 
-  // Play when visible, or when expanded. Everything else pauses while another
-  // project is open, so nothing decodes behind its backdrop.
+  // Report this video's position so only the one nearest the viewport
+  // centre plays.
+  useEffect(() => {
+    const element = placeholderRef.current;
+    if (!element) return;
+    return registerProjectVideo(id, element);
+  }, [id]);
+
+  // One video at a time: the expanded one, otherwise the one closest to the
+  // viewport centre. Everything pauses while another project is open, so
+  // nothing decodes behind its backdrop.
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !showVideo) return;
-    const shouldPlay = isOpen || (isInView && !otherIsOpen);
+    const shouldPlay = isOpen || (isCentered && !otherIsOpen);
     if (shouldPlay) {
       // play() rejects if a pause() interrupts it; that's expected here.
       video.play().catch(() => {});
     } else {
       video.pause();
     }
-  }, [isInView, isOpen, otherIsOpen, showVideo]);
+  }, [isCentered, isOpen, otherIsOpen, showVideo]);
 
-  // While expanded, scrolling (wheel, touch, keys), Escape or resizing closes
-  // it. The page still scrolls, and the video shrinks back as it does.
+  // While expanded, scrolling (wheel, touch, keys), Escape or a width change
+  // closes it. The page still scrolls, and the video shrinks back as it does.
   useEffect(() => {
     if (!isOpen) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape" || SCROLL_KEYS.has(event.key)) close();
     };
+    // Mobile browsers fire resize when the address bar shows/hides during
+    // scrolling (height only); that must not close the project mid-open.
+    const openedWidth = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth !== openedWidth) close();
+    };
 
     window.addEventListener("wheel", close, { passive: true });
     window.addEventListener("touchmove", close, { passive: true });
     window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("resize", close);
+    window.addEventListener("resize", onResize);
     return () => {
       window.removeEventListener("wheel", close);
       window.removeEventListener("touchmove", close);
       window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("resize", close);
+      window.removeEventListener("resize", onResize);
     };
   }, [isOpen, close]);
 
@@ -328,31 +367,39 @@ export function Project({
       // Above the page's progressive blur bars (z-[100]) while open or shrinking back
       style={{ zIndex: isOpen || isReturning ? 110 : "auto" }}
     >
-      <AnimatePresence>
-        {/* Blur layer: only once things stop moving; leaves quickly on close */}
-        {isOpen && blurReady && (
-          <motion.div
-            key="backdrop-blur"
-            className="fixed inset-0 z-40 backdrop-blur-md pointer-events-none"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.15 } }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-          />
+      {/* Backdrop lives on <body>, not inside this <li>: a fixed element inside
+          a z-indexed list item can lag or flicker on mobile while the page
+          scrolls. z-[105] sits under this open project (z 110) and above
+          everything else. */}
+      {isClient &&
+        createPortal(
+          <AnimatePresence>
+            {/* Blur layer: only once things stop moving; leaves quickly on close */}
+            {isOpen && blurReady && (
+              <motion.div
+                key="backdrop-blur"
+                className="fixed inset-0 z-[105] backdrop-blur-md pointer-events-none"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, transition: { duration: 0.15 } }}
+                transition={{ duration: 0.25, ease: "easeOut" }}
+              />
+            )}
+            {/* Tint layer: cheap, fades with the open/close animation */}
+            {isOpen && (
+              <motion.div
+                key="backdrop-tint"
+                className="fixed inset-0 z-[105] bg-neutral-100/70"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={transition}
+                onClick={close}
+              />
+            )}
+          </AnimatePresence>,
+          document.body,
         )}
-        {/* Tint layer: cheap, fades with the open/close animation */}
-        {isOpen && (
-          <motion.div
-            key="backdrop-tint"
-            className="fixed inset-0 z-40 bg-neutral-100/70"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={transition}
-            onClick={close}
-          />
-        )}
-      </AnimatePresence>
 
       <div
         ref={placeholderRef}

@@ -27,7 +27,7 @@ export function ProjectsClient({
         <h2 className="text-xl md:text-2xl text-neutral-600 font-semibold mb-8 md:mb-12 pl-1">
           Projects
         </h2>
-        <ul className="w-full flex flex-col gap-12 md:gap-24">
+        <ul className="w-full flex flex-col gap-24 md:gap-32">
           {orderedProjects.map((project, index) => (
             <Project
               key={`contentful-${index}`}
