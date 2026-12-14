@@ -8,6 +8,7 @@ import { FaTelegramPlane } from "react-icons/fa";
 import { role } from "@/data/info";
 import { motion } from "motion/react";
 import { fadeInUpVariants } from "@/data/utils";
+import { availabilityDate } from "@/data/info";
 
 export function Hero() {
   return (
@@ -40,7 +41,7 @@ export function Hero() {
         </div>
         <div className="text-neutral-500 font-medium flex flex-col justify-end">
           {/* Status and Date */}
-          {/* <p className="text-xs md:text-sm">Accepting Projects</p>
+          <p className="text-xs md:text-sm">Accepting Projects</p>
           <p className="flex items-center gap-0.5 text-xs">
             <Image
               src="/calender.webp"
@@ -51,7 +52,7 @@ export function Hero() {
               priority
             />
             {availabilityDate.month}, {availabilityDate.year}
-          </p> */}
+          </p>
         </div>
       </motion.div>
       {/* Heading */}
