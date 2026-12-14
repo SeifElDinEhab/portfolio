@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
-import { AnimatePresence, motion, useInView } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { FaPlay } from "react-icons/fa";
 import {
   useCallback,
   useEffect,
@@ -11,15 +12,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import type { ToolId } from "@/data/tools";
-import {
-  getActiveProject,
-  setActiveProject,
-  useActiveProject,
-} from "@/data/active-project";
-import {
-  registerProjectVideo,
-  useIsCenteredProject,
-} from "@/data/centered-project";
+import { getActiveProject, setActiveProject } from "@/data/active-project";
 import { ToolBadge } from "./tool-badge";
 
 const ycLogoWidthPx = 81;
@@ -43,6 +36,11 @@ const transition = {
 // The open scroll counts as finished once scrollY hasn't moved for this many
 // frames (~150ms), in case it stops short of its target.
 const SCROLL_STILL_FRAMES = 9;
+
+// Videos only download once someone shows intent: hovering this long (mouse),
+// or pressing/focusing the card (touch, keyboard), which loads immediately.
+// Set to 0 to compare against loading on the very first hover.
+const HOVER_LOAD_DELAY_MS = 150;
 
 // Keys that scroll the page: treat them as "dismiss" while expanded.
 const SCROLL_KEYS = new Set([
@@ -138,8 +136,8 @@ function YcBacked() {
       <Image
         src="/y-combinator-logo.png"
         alt="Y Combinator"
-        width={3121}
-        height={890}
+        width={324}
+        height={92}
         sizes={`${ycLogoWidthPx}px`}
         style={{ width: ycLogoWidthPx, height: ycLogoHeightPx }}
         className="inline-block object-contain"
@@ -162,8 +160,12 @@ export function Project({
   const placeholderRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const extraRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(placeholderRef, { amount: 0.5 });
-  const [videoLoaded, setVideoLoaded] = useState(false);
+  const hoverTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  // The <video> is only mounted once someone shows intent to open (hover /
+  // press / focus), so nothing downloads on page load.
+  const [videoRequested, setVideoRequested] = useState(false);
+  // The video has painted a frame: hide the thumbnail for good. After closing,
+  // the paused frame stays visible instead of the thumbnail.
   const [showVideo, setShowVideo] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   // Last computed expanded layout. Kept after closing so the description
@@ -178,9 +180,6 @@ export function Project({
   const openedAtRef = useRef(0);
 
   const id = useId();
-  const activeProject = useActiveProject();
-  const otherIsOpen = activeProject !== null && activeProject !== id;
-  const isCentered = useIsCenteredProject(id);
   const isClient = useIsClient();
 
   const hasExtra = !!description || (tools?.length ?? 0) > 0;
@@ -190,6 +189,7 @@ export function Project({
     const titleRow = titleRef.current;
     if (!box || !titleRow) return;
     const extra = extraRef.current;
+    setVideoRequested(true);
 
     // All plain reads first, so they share a single layout pass.
     const rect = box.getBoundingClientRect();
@@ -307,36 +307,34 @@ export function Project({
     };
   }, [isOpen, blurReady]);
 
-  // Load video when component comes into view (not while another project is
-  // open: the page scrolling past shouldn't start downloads mid-animation).
-  useEffect(() => {
-    if (isInView && !videoLoaded && !otherIsOpen) {
-      setVideoLoaded(true);
-    }
-  }, [isInView, videoLoaded, otherIsOpen]);
+  // Start downloading the video once someone looks likely to open it.
+  const requestVideo = useCallback(() => {
+    clearTimeout(hoverTimerRef.current);
+    setVideoRequested(true);
+  }, []);
+  const onHoverStart = (event: React.PointerEvent) => {
+    if (event.pointerType !== "mouse" || videoRequested) return;
+    clearTimeout(hoverTimerRef.current);
+    hoverTimerRef.current = setTimeout(requestVideo, HOVER_LOAD_DELAY_MS);
+  };
+  const onHoverEnd = () => clearTimeout(hoverTimerRef.current);
+  useEffect(() => () => clearTimeout(hoverTimerRef.current), []);
 
-  // Report this video's position so only the one nearest the viewport
-  // centre plays.
-  useEffect(() => {
-    const element = placeholderRef.current;
-    if (!element) return;
-    return registerProjectVideo(id, element);
-  }, [id]);
-
-  // One video at a time: the expanded one, otherwise the one closest to the
-  // viewport centre. Everything pauses while another project is open, so
-  // nothing decodes behind its backdrop.
+  // Only the open project's video ever plays. On close it pauses and keeps
+  // showing the frame it stopped on; reopening resumes from there.
+  // play() is called straight away (not after canplay): it also starts the
+  // download where the browser ignored preload (iOS), and simply begins
+  // once enough has loaded. The thumbnail stays up until a frame is painted.
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !showVideo) return;
-    const shouldPlay = isOpen || (isCentered && !otherIsOpen);
-    if (shouldPlay) {
+    if (!video) return;
+    if (isOpen) {
       // play() rejects if a pause() interrupts it; that's expected here.
       video.play().catch(() => {});
     } else {
       video.pause();
     }
-  }, [isCentered, isOpen, otherIsOpen, showVideo]);
+  }, [isOpen, videoRequested]);
 
   // While expanded, scrolling (wheel, touch, keys), Escape or a width change
   // closes it. The page still scrolls, and the video shrinks back as it does.
@@ -364,11 +362,6 @@ export function Project({
       window.removeEventListener("resize", onResize);
     };
   }, [isOpen, close]);
-
-  // Show video once it can play through
-  const handleCanPlayThrough = () => {
-    setShowVideo(true);
-  };
 
   const layout = isOpen ? expanded : null;
   const scale = layout?.scale ?? 1;
@@ -431,6 +424,10 @@ export function Project({
           aria-expanded={isOpen}
           aria-label={`${isOpen ? "Close" : "Open"} ${title} details`}
           onClick={isOpen ? close : open}
+          onPointerEnter={onHoverStart}
+          onPointerLeave={onHoverEnd}
+          onPointerDown={requestVideo}
+          onFocus={requestVideo}
           onKeyDown={(event) => {
             if (event.key === "Enter" || (!isOpen && event.key === " ")) {
               event.preventDefault();
@@ -445,7 +442,7 @@ export function Project({
             alt={`${title} website preview`}
             width={1920}
             height={1080}
-            className={`w-full h-full object-cover absolute inset-0 transition-opacity delay-300 duration-150 ${
+            className={`w-full h-full object-cover absolute inset-0 z-10 transition-opacity duration-150 ${
               showVideo ? "opacity-0" : "opacity-100"
             }`}
             // Shown at most 576px wide (max-w-xl); without sizes the browser
@@ -454,18 +451,34 @@ export function Project({
             loading={index === 0 ? "eager" : "lazy"}
           />
 
-          {/* Video - loaded only when in view */}
-          {videoLoaded && (
+          {/* Video - mounted on hover/press intent, plays only when open */}
+          {videoRequested && (
             <video
               ref={videoRef}
               className="w-full h-full object-cover absolute inset-0"
               loop
               muted
               playsInline
+              preload="auto"
               src={videoSrc}
-              onCanPlayThrough={handleCanPlayThrough}
+              onPlaying={() => setShowVideo(true)}
             />
           )}
+
+          {/* Play icon, same as the hero video; hidden while open */}
+          <div
+            className={`absolute inset-0 z-20 flex items-center justify-center ${
+              isOpen ? "" : "bg-black/20"
+            } transition-colors duration-300 ease-out pointer-events-none`}
+          >
+            <div
+              className={`p-3 bg-neutral-700/10 backdrop-blur-lg rounded-full transition-all ${
+                isOpen ? "opacity-0 scale-0" : "opacity-100 scale-100"
+              }`}
+            >
+              <FaPlay stroke="#ffffff" fill="#ffffff" size={16} />
+            </div>
+          </div>
         </motion.div>
       </div>
 

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { motion, useInView } from "motion/react";
 import { fadeInUpVariants } from "@/data/utils";
 import { useActiveProject } from "@/data/active-project";
+import { heroPoster, heroVideo } from "@/data/media";
 
 export function HeroVideoMobile() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -35,7 +36,8 @@ export function HeroVideoMobile() {
         loop
         muted
         playsInline
-        src="https://uojfzbkqh6umldym.public.blob.vercel-storage.com/hero-video.mp4"
+        src={heroVideo}
+        poster={heroPoster}
       />
     </motion.div>
   );

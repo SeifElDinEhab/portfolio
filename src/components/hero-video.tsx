@@ -10,6 +10,7 @@ import {
 } from "motion/react";
 import { fadeInUpVariants } from "@/data/utils";
 import { useActiveProject } from "@/data/active-project";
+import { heroPoster, heroVideo } from "@/data/media";
 
 export function HeroVideo() {
   const [isLarge, setIsLarge] = useState(false);
@@ -108,7 +109,8 @@ export function HeroVideo() {
           loop
           muted
           playsInline
-          src="https://uojfzbkqh6umldym.public.blob.vercel-storage.com/hero-video.mp4"
+          src={heroVideo}
+          poster={heroPoster}
         />
       </motion.div>
     </motion.div>
