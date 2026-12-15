@@ -58,4 +58,4 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 ## Contact
 
-[hi@seifelzeiny.com](mailto:hi@seifelzeiny.com) · [LinkedIn](https://www.linkedin.com/in/seif-eldin/)
+[contact@seifelzeiny.com](mailto:contact@seifelzeiny.com) · [LinkedIn](https://www.linkedin.com/in/seif-eldin/)
