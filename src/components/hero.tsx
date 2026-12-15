@@ -9,6 +9,7 @@ import { role } from "@/data/info";
 import { motion } from "motion/react";
 import { fadeInUpVariants } from "@/data/utils";
 import { availabilityDate } from "@/data/info";
+import { AvatarOverlay } from "./avatar-overlay";
 
 export function Hero() {
   return (
@@ -31,6 +32,8 @@ export function Hero() {
               className="object-cover rounded-lg"
               loading="eager"
             />
+            {/* Blink and glasses glint, laid over the image (which sits 2px down via pt-0.5) */}
+            <AvatarOverlay className="absolute left-0 top-0.5 w-full aspect-square" />
             <div className="size-10 md:size-12 bg-neutral-500" />
           </div>
           <div className="font-medium text-neutral-500 flex flex-col justify-end">

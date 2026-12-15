@@ -91,3 +91,37 @@ body {
     transparent
   );
 }
+
+/* Avatar blink and glasses glint (see components/avatar-overlay.tsx).
+   Eyelids show for ~100ms: a single blink, then a double blink, every 7s.
+   The glint sweeps across both lenses early in the same loop. */
+.avatar-lids {
+  opacity: 0;
+  animation: avatar-blink 7s infinite;
+}
+
+@keyframes avatar-blink {
+  0%, 39.9% { opacity: 0; }
+  40%, 41.4% { opacity: 1; }
+  41.5%, 87.9% { opacity: 0; }
+  88%, 89.4% { opacity: 1; }
+  89.5%, 91.4% { opacity: 0; }
+  91.5%, 92.9% { opacity: 1; }
+  93%, 100% { opacity: 0; }
+}
+
+.avatar-glint {
+  animation: avatar-glint 7s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+@keyframes avatar-glint {
+  0%, 10% { transform: translateX(28px); }
+  22%, 100% { transform: translateX(104px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-lids,
+  .avatar-glint {
+    animation: none;
+  }
+}
