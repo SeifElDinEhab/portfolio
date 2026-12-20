@@ -7,14 +7,14 @@ import "./globals.css";
 import Script from "next/script";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://seifelzeiny.com"),
+  metadataBase: new URL("https://www.seifelzeiny.com"),
   title: "Seif ElZeiny | Front-end Developer",
   description:
     "Front-end developer that partners with founders to build high-impact websites.",
   openGraph: {
     title: "Seif ElZeiny | Front-end Developer",
     description: "Partnering with founders to build high-impact websites.",
-    url: "https://seifelzeiny.com",
+    url: "https://www.seifelzeiny.com",
     siteName: "Seif ElZeiny",
     images: [
       {
@@ -42,7 +42,7 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Seif ElZeiny",
-  url: "https://seifelzeiny.com",
+  url: "https://www.seifelzeiny.com",
   jobTitle: "Front-end Developer",
   worksFor: {
     "@type": "Organization",
